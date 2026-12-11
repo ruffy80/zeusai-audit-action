@@ -1,0 +1,38 @@
+name: 'ZeusAI AI-Readiness Audit'
+description: 'Run a 12-point AI-Search readiness & security audit (/llms.txt, AI crawler robots.txt, JSON-LD, HSTS/CSP) on every PR.'
+author: 'ZeusAI'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  url:
+    description: 'Target website URL or domain to audit (e.g. https://example.com)'
+    required: true
+  min-score:
+    description: 'Optional minimum score (0-100). Fails the check if the live score is below this threshold (0 disables failure).'
+    required: false
+    default: '0'
+  comment-pr:
+    description: 'Post or update a single summary comment on Pull Requests (true/false).'
+    required: false
+    default: 'true'
+  competitor-url:
+    description: 'Optional competitor URL to include a head-to-head /vs/ comparison link.'
+    required: false
+    default: ''
+  github-token:
+    description: 'GitHub token for posting Pull Request comments.'
+    required: false
+    default: ${{ github.token }}
+outputs:
+  score:
+    description: 'Live 0-100 AI-Readiness score'
+  passed:
+    description: 'Number of passed checks out of 12'
+  report-url:
+    description: 'Permanent ZeusAI scorecard URL'
+  badge-url:
+    description: 'Dynamic SVG score badge URL'
+runs:
+  using: 'node20'
+  main: 'index.js'
